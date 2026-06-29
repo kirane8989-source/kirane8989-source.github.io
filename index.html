@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sai Kiran Etikapally — Senior GCP Data Engineer</title>
+<meta name="description" content="Sai Kiran Etikapally — Senior GCP Data Engineer with 9+ years building enterprise-scale data platforms on BigQuery, Airflow, Dataproc, and Python." />
+<meta name="author" content="Sai Kiran Etikapally" />
+<!-- Open Graph -->
+<meta property="og:title" content="Sai Kiran Etikapally — Senior GCP Data Engineer" />
+<meta property="og:description" content="9+ years building enterprise-scale, cloud-native data platforms on Google Cloud." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://kiranetikapally.it.com/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-soft: #111729;
+    --bg-card: #141b30;
+    --border: #1f2940;
+    --text: #e6ebf5;
+    --text-dim: #97a3bd;
+    --text-faint: #5e6c8a;
+    --accent: #4f8cff;
+    --accent-2: #38d6c4;
+    --accent-grad: linear-gradient(120deg, #4f8cff 0%, #38d6c4 100%);
+    --shadow: 0 20px 50px -20px rgba(0,0,0,.7);
+    --radius: 16px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: rgba(79,140,255,.35); }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .accent-text {
+    background: var(--accent-grad);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ===== Background glow ===== */
+  .glow {
+    position: fixed; border-radius: 50%; filter: blur(120px);
+    opacity: .22; z-index: 0; pointer-events: none;
+  }
+  .glow.one { width: 480px; height: 480px; background: #4f8cff; top: -120px; right: -100px; }
+  .glow.two { width: 420px; height: 420px; background: #38d6c4; bottom: 10%; left: -140px; }
+
+  /* ===== Nav ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    backdrop-filter: blur(14px);
+    background: rgba(10,14,26,.72);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, background .3s;
+  }
+  nav.scrolled { border-color: var(--border); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 800; font-size: 1.05rem; letter-spacing: -.02em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 30px; align-items: center; }
+  .nav-links a { font-size: .92rem; color: var(--text-dim); font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    padding: 9px 18px; border-radius: 999px; background: var(--accent-grad);
+    color: #05111f !important; font-weight: 600; font-size: .88rem;
+  }
+  .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: 0; }
+  .burger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: .3s; }
+
+  /* ===== Hero ===== */
+  header { position: relative; z-index: 1; padding: 150px 0 110px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px;
+    font-size: .82rem; color: var(--text-dim); margin-bottom: 28px;
+    background: var(--bg-soft);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; margin-bottom: 22px; }
+  .hero-sub { font-size: clamp(1.05rem, 2.5vw, 1.3rem); color: var(--text-dim); max-width: 640px; margin-bottom: 38px; }
+  .hero-sub b { color: var(--text); font-weight: 600; }
+  .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    padding: 13px 26px; border-radius: 999px; font-weight: 600; font-size: .95rem;
+    display: inline-flex; align-items: center; gap: 9px; transition: transform .2s, box-shadow .2s; cursor: pointer; border: 0;
+  }
+  .btn-primary { background: var(--accent-grad); color: #05111f; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(79,140,255,.6); }
+  .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .stats { display: flex; gap: 44px; margin-top: 64px; flex-wrap: wrap; }
+  .stat .num { font-size: 2.2rem; font-weight: 800; letter-spacing: -.02em; }
+  .stat .lbl { font-size: .85rem; color: var(--text-faint); text-transform: uppercase; letter-spacing: .08em; }
+
+  /* ===== Sections ===== */
+  section { position: relative; z-index: 1; padding: 80px 0; }
+  .sec-head { margin-bottom: 48px; }
+  .sec-tag { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: .85rem; letter-spacing: .05em; margin-bottom: 10px; }
+  .sec-title { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -.02em; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; align-items: start; }
+  .about-grid p { color: var(--text-dim); margin-bottom: 18px; font-size: 1.05rem; }
+  .about-grid p b { color: var(--text); }
+  .info-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; }
+  .info-row { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: .92rem; }
+  .info-row:last-child { border-bottom: 0; }
+  .info-row span:first-child { color: var(--text-faint); }
+  .info-row span:last-child { color: var(--text); font-weight: 500; text-align: right; }
+
+  /* Skills */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .skill-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px; transition: transform .25s, border-color .25s;
+  }
+  .skill-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .skill-card h3 { font-size: 1.05rem; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .skill-ico { width: 34px; height: 34px; border-radius: 9px; background: rgba(79,140,255,.12); display: grid; place-items: center; font-size: 1.05rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: .78rem; padding: 5px 11px;
+    border-radius: 7px; background: var(--bg-soft); border: 1px solid var(--border); color: var(--text-dim);
+  }
+
+  /* Experience timeline */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+  .tl-item { position: relative; padding-bottom: 42px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: ''; position: absolute; left: -30px; top: 6px; width: 16px; height: 16px;
+    border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); box-shadow: 0 0 0 4px var(--bg);
+  }
+  .tl-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .tl-role { font-size: 1.15rem; font-weight: 700; }
+  .tl-co { color: var(--accent-2); font-weight: 600; }
+  .tl-date { font-family: 'JetBrains Mono', monospace; font-size: .82rem; color: var(--text-faint); white-space: nowrap; }
+  .tl-list { list-style: none; margin-top: 12px; display: grid; gap: 9px; }
+  .tl-list li { position: relative; padding-left: 22px; color: var(--text-dim); font-size: .96rem; }
+  .tl-list li::before { content: '▹'; position: absolute; left: 0; color: var(--accent); }
+
+  /* Projects */
+  .proj-note {
+    background: var(--bg-card); border: 1px dashed var(--border); border-radius: var(--radius);
+    padding: 22px 26px; margin-bottom: 28px; color: var(--text-dim); font-size: .95rem;
+  }
+  .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .proj-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 26px; display: flex; flex-direction: column; transition: transform .25s, border-color .25s;
+  }
+  .proj-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+  .proj-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .folder { font-size: 1.6rem; }
+  .proj-links { display: flex; gap: 14px; }
+  .proj-links a { color: var(--text-faint); transition: color .2s; }
+  .proj-links a:hover { color: var(--accent); }
+  .proj-card h3 { font-size: 1.18rem; margin-bottom: 10px; }
+  .proj-card p { color: var(--text-dim); font-size: .93rem; flex-grow: 1; margin-bottom: 18px; }
+  .proj-stack { display: flex; flex-wrap: wrap; gap: 7px; }
+  .proj-stack span { font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: var(--text-faint); }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact .sec-title { margin-bottom: 16px; }
+  .contact p { color: var(--text-dim); max-width: 520px; margin: 0 auto 34px; font-size: 1.08rem; }
+  .contact-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  footer { border-top: 1px solid var(--border); padding: 34px 0; text-align: center; color: var(--text-faint); font-size: .88rem; position: relative; z-index: 1; }
+  footer a { color: var(--text-dim); }
+  footer a:hover { color: var(--accent); }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Responsive */
+  @media (max-width: 820px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .nav-links { position: fixed; top: 64px; right: 0; bottom: 0; width: 75%; max-width: 320px;
+      flex-direction: column; background: var(--bg-soft); border-left: 1px solid var(--border);
+      padding: 34px; gap: 22px; transform: translateX(100%); transition: transform .3s; align-items: flex-start; }
+    .nav-links.open { transform: none; }
+    .burger { display: flex; }
+    .stats { gap: 30px; }
+  }
+</style>
+</head>
+<body>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="logo">SK<span>.</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="Sai-Kiran-Etikapally-Resume.pdf" class="nav-cta" target="_blank">Resume</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top">
+    <div class="wrap">
+      <div class="badge reveal"><span class="dot"></span> Available for senior data engineering roles</div>
+      <h1 class="reveal">Hi, I'm Sai Kiran.<br />I build <span class="accent-text">cloud data platforms</span> that scale.</h1>
+      <p class="hero-sub reveal">Senior <b>GCP Data Engineer</b> with <b>9+ years</b> designing enterprise-scale data platforms for Fortune 100 and healthcare clients — specializing in BigQuery, Airflow, PySpark, and cost-optimized ETL/ELT pipelines.</p>
+      <div class="btn-row reveal">
+        <a href="#projects" class="btn btn-primary">View Projects →</a>
+        <a href="https://github.com/kirane8989-source" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+        <a href="Sai-Kiran-Etikapally-Resume.pdf" target="_blank" class="btn btn-ghost">Download Resume ↓</a>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><div class="num accent-text">9+</div><div class="lbl">Years Experience</div></div>
+        <div class="stat"><div class="num accent-text">20TB+</div><div class="lbl">Data Migrated</div></div>
+        <div class="stat"><div class="num accent-text">200+</div><div class="lbl">Pipelines Built</div></div>
+        <div class="stat"><div class="num accent-text">5</div><div class="lbl">Enterprise Clients</div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">01 — About</div>
+        <h2 class="sec-title">A bit about me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>I'm a Senior GCP Data Engineer based in <b>Dallas, TX</b>, with deep expertise in building <b>enterprise-scale, cloud-native data platforms</b>. Over the past 9+ years I've led multiple end-to-end Teradata-to-GCP migrations, automated UAT reconciliation workflows, and built cost-optimized, HIPAA-compliant pipelines processing multi-terabyte workloads daily.</p>
+          <p>My core strength is bringing strong <b>software engineering practices</b> to data: CI/CD, automated data quality, Infrastructure as Code (Terraform), and version-controlled pipeline development. I care about pipelines that are reliable, observable, and cheap to run at scale.</p>
+          <p>I've delivered for clients including <b>Verizon, Tenet Healthcare, DriveWealth, and TJX</b> — cutting query latency, slashing compute spend, and shrinking migration cycles from weeks to days.</p>
+        </div>
+        <div class="info-card reveal">
+          <div class="info-row"><span>Location</span><span>Dallas, TX</span></div>
+          <div class="info-row"><span>Experience</span><span>9+ Years</span></div>
+          <div class="info-row"><span>Focus</span><span>GCP / BigQuery</span></div>
+          <div class="info-row"><span>Education</span><span>M.S. Information Science</span></div>
+          <div class="info-row"><span>Certified</span><span>GCP Pro Data Engineer</span></div>
+          <div class="info-row"><span>Email</span><span>kirane8989@gmail.com</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">02 — Skills</div>
+        <h2 class="sec-title">Technical toolkit</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <h3><span class="skill-ico">☁️</span> Cloud Platforms</h3>
+          <div class="tags">
+            <span class="tag">BigQuery</span><span class="tag">Dataproc</span><span class="tag">Cloud Composer</span><span class="tag">GCS</span><span class="tag">Pub/Sub</span><span class="tag">Dataflow</span><span class="tag">Vertex AI</span><span class="tag">Azure ADF</span><span class="tag">Databricks</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="skill-ico">⚙️</span> Data Engineering</h3>
+          <div class="tags">
+            <span class="tag">PySpark</span><span class="tag">Scala</span><span class="tag">dbt</span><span class="tag">Delta Lake</span><span class="tag">Kafka</span><span class="tag">Hive</span><span class="tag">Sqoop</span><span class="tag">Informatica</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="skill-ico">💻</span> Languages</h3>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Scala</span><span class="tag">Spark SQL</span><span class="tag">Shell / Bash</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="skill-ico">🗄️</span> Databases &amp; Warehouses</h3>
+          <div class="tags">
+            <span class="tag">BigQuery</span><span class="tag">Snowflake</span><span class="tag">Teradata</span><span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">Oracle</span><span class="tag">MongoDB</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="skill-ico">🔧</span> DevOps &amp; IaC</h3>
+          <div class="tags">
+            <span class="tag">Git / GitHub</span><span class="tag">GitHub Actions</span><span class="tag">Cloud Build</span><span class="tag">Terraform</span><span class="tag">Docker</span><span class="tag">CI/CD</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="skill-ico">📊</span> Quality &amp; Viz</h3>
+          <div class="tags">
+            <span class="tag">Great Expectations</span><span class="tag">Dataplex</span><span class="tag">Cloud Monitoring</span><span class="tag">Tableau</span><span class="tag">Looker</span><span class="tag">Power BI</span><span class="tag">Qlik</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">03 — Experience</div>
+        <h2 class="sec-title">Where I've worked</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-top">
+            <div><div class="tl-role">GCP Data Engineer</div><div class="tl-co">Verizon · Irving, TX</div></div>
+            <div class="tl-date">Mar 2025 – Present</div>
+          </div>
+          <ul class="tl-list">
+            <li>Led Teradata → BigQuery migration of 20 TB across 250+ production tables with zero data loss.</li>
+            <li>Designed 65+ Cloud Composer (Airflow) DAGs processing 4 TB/day into BigQuery.</li>
+            <li>Built a Python reconciliation framework cutting UAT validation from 3 days to 4 hours (~80%).</li>
+            <li>Optimized BigQuery via partitioning &amp; clustering — 45% lower latency, ~$18K/mo savings.</li>
+            <li>Automated migration of 150+ legacy scripts using Claude AI, cutting cycles from 6 weeks to under 2.</li>
+          </ul>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-top">
+            <div><div class="tl-role">GCP Data Engineer</div><div class="tl-co">Tenet Healthcare · Dallas, TX</div></div>
+            <div class="tl-date">Mar 2023 – Feb 2025</div>
+          </div>
+          <ul class="tl-list">
+            <li>Architected HIPAA-compliant GCP infra processing 1.5 TB/day across 55 hospital systems at 99.9%+ uptime.</li>
+            <li>Rebuilt 120+ Informatica ETL mappings as Composer DAGs &amp; BigQuery SQL — 35% faster runtime.</li>
+            <li>Optimized Dataproc PySpark jobs (broadcast joins, caching) — 40% faster processing.</li>
+            <li>Built a GCS + BigQuery + Snowflake data lake enabling 10 teams to self-serve; insight time 5 days → 4 hours.</li>
+          </ul>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-top">
+            <div><div class="tl-role">GCP Data Engineer</div><div class="tl-co">DriveWealth · New York, NY</div></div>
+            <div class="tl-date">Jan 2021 – Feb 2023</div>
+          </div>
+          <ul class="tl-list">
+            <li>Built financial ingestion pipelines processing 15M daily transactions from 6 sources at 99%+ SLA.</li>
+            <li>Developed PySpark jobs enabling real-time aggregations at 3+ billion-row scale.</li>
+            <li>Designed a Snowflake warehousing layer integrated with BigQuery for 12 downstream consumers.</li>
+          </ul>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-top">
+            <div><div class="tl-role">Azure Data Engineer</div><div class="tl-co">TJX Companies · Framingham, MA</div></div>
+            <div class="tl-date">Jul 2019 – Dec 2020</div>
+          </div>
+          <ul class="tl-list">
+            <li>Designed ADF pipelines migrating 8 TB of retail data from SQL Server to Azure Data Lake / SQL DWH.</li>
+            <li>Built Databricks PySpark + Delta Lake ETL for real-time inventory and sales analytics.</li>
+          </ul>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-top">
+            <div><div class="tl-role">Hadoop Developer</div><div class="tl-co">Evoke Technologies · India</div></div>
+            <div class="tl-date">Oct 2016 – Oct 2018</div>
+          </div>
+          <ul class="tl-list">
+            <li>Built MapReduce, Hive, and PySpark pipelines on Hadoop/HDFS; designed HBase schemas.</li>
+            <li>Automated data ingestion from MySQL via Sqoop.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">04 — Projects</div>
+        <h2 class="sec-title">Featured work</h2>
+      </div>
+      <div class="proj-note reveal">
+        💡 <b>These are template project cards.</b> As you publish repos on <a href="https://github.com/kirane8989-source" target="_blank" class="accent-text">GitHub</a>, replace the titles, descriptions, and links below — or just send me the repo links and I'll wire them in automatically.
+      </div>
+      <div class="proj-grid">
+        <div class="proj-card reveal">
+          <div class="proj-top">
+            <span class="folder">📁</span>
+            <div class="proj-links">
+              <a href="https://github.com/kirane8989-source" target="_blank" title="Code">&lt;/&gt;</a>
+              <a href="https://github.com/kirane8989-source" target="_blank" title="Demo">↗</a>
+            </div>
+          </div>
+          <h3>Teradata → BigQuery Migration Toolkit</h3>
+          <p>Python + LLM-assisted SQL dialect converter that translates legacy Teradata scripts and stored procedures into optimized BigQuery SQL, with automated reconciliation.</p>
+          <div class="proj-stack"><span>Python</span><span>BigQuery</span><span>Claude AI</span></div>
+        </div>
+        <div class="proj-card reveal">
+          <div class="proj-top">
+            <span class="folder">📁</span>
+            <div class="proj-links">
+              <a href="https://github.com/kirane8989-source" target="_blank" title="Code">&lt;/&gt;</a>
+              <a href="https://github.com/kirane8989-source" target="_blank" title="Demo">↗</a>
+            </div>
+          </div>
+          <h3>Airflow ETL Pipeline Framework</h3>
+          <p>Reusable Cloud Composer (Airflow) DAG framework for multi-stage ETL with built-in data quality checks, alerting, and CI/CD deployment via GitHub Actions.</p>
+          <div class="proj-stack"><span>Airflow</span><span>Python</span><span>GCP</span></div>
+        </div>
+        <div class="proj-card reveal">
+          <div class="proj-top">
+            <span class="folder">📁</span>
+            <div class="proj-links">
+              <a href="https://github.com/kirane8989-source" target="_blank" title="Code">&lt;/&gt;</a>
+              <a href="https://github.com/kirane8989-source" target="_blank" title="Demo">↗</a>
+            </div>
+          </div>
+          <h3>Data Quality &amp; Reconciliation Engine</h3>
+          <p>Automated validation framework using Great Expectations and custom Python checks to catch anomalies before they reach downstream BI reports.</p>
+          <div class="proj-stack"><span>Python</span><span>Great Expectations</span><span>SQL</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact">
+      <div class="reveal">
+        <div class="sec-tag" style="text-align:center">05 — Contact</div>
+        <h2 class="sec-title">Let's build something together</h2>
+        <p>I'm open to senior data engineering roles and consulting. Whether you have a question or just want to connect, my inbox is always open.</p>
+        <div class="contact-btns">
+          <a href="mailto:kirane8989@gmail.com" class="btn btn-primary">Say Hello ✉</a>
+          <a href="https://github.com/kirane8989-source" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+          <a href="Sai-Kiran-Etikapally-Resume.pdf" target="_blank" class="btn btn-ghost">Resume ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>Designed &amp; built by Sai Kiran Etikapally · Dallas, TX · <a href="mailto:kirane8989@gmail.com">kirane8989@gmail.com</a></p>
+      <p style="margin-top:6px; font-size:.8rem;">© <span id="yr"></span> · Hosted on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll + mobile menu
+    const nav = document.getElementById('nav');
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20));
+    burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4 * 0.07) + 's'; io.observe(el); });
+
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

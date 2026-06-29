@@ -1,0 +1,5 @@
+# LibreOffice / temp leftovers
+.~lock.*
+*.tmp
+.DS_Store
+Thumbs.db
